@@ -39,6 +39,17 @@ fi
 logfile="${logfile:-${SCRIPT_DIR}/cloudflare-ddns.log}"
 max_log_size="${max_log_size:-1048576}" # 預設 1MB
 
+send_tg() {
+    local MSG="$1"
+    [ -z "$TG_TOKEN" ] && return 0
+
+    curl -s --max-time 10 -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+        -d "chat_id=${TG_USER}" \
+        -d "parse_mode=HTML" \
+        --data-urlencode "text=${MSG}" > /dev/null 2>&1
+}
+
+
 # 檢查必要的依賴
 check_dependencies() {
     local missing_deps=()
