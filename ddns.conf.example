@@ -19,3 +19,5 @@ proxied2="false"
 # 檔案路徑與日誌設定 (預設在腳本目錄)
 # logfile="cloudflare-ddns.log"
 # max_log_size=1048576 # 1MB (單位: bytes)
+TG_TOKEN="你的_TELEGRAM_BOT_TOKEN"
+TG_USER="XXXX"
