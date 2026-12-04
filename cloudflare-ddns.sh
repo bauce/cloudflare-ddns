@@ -213,6 +213,9 @@ process_group() {
 
     if [[ "$current_ip" == "$old_ip" ]]; then
         # IP 未變更，安靜離開
+        MSG=$(printf "✅ <b>Cloudflare DDNS 未更新</b>\n域名: <code>%s</code>\n IP: <code>%s</code>\n主机: <code>%s</code>\n时间: %s" \
+                "$record" "${current_ip}" "$HOST_NAME" "$NOW")
+        send_tg "$MSG"
         return 0
     fi
 
