@@ -213,8 +213,8 @@ process_group() {
 
     if [[ "$current_ip" == "$old_ip" ]]; then
         # IP 未變更，安靜離開
-        MSG=$(printf "✅ <b>Cloudflare DDNS 未更新</b>\n域名: <code>%s</code>\n IP: <code>%s</code>\n主机: <code>%s</code>\n时间: %s" \
-                "$record" "${current_ip}" "$HOST_NAME" "$NOW")
+        MSG=$(printf "✅ <b>Cloudflare DDNS 未更新</b>\n域名: <code>%s</code>\n IP: <code>%s</code>" \
+                "$record" "${current_ip}")
         send_tg "$MSG"
         return 0
     fi
@@ -224,8 +224,8 @@ process_group() {
         # 只有在更新成功後，才寫入快取
         if echo "$current_ip" > "$ip_cache_file"; then
             log "[$zone] Cache file updated: $ip_cache_file"
-            MSG=$(printf "✅ <b>Cloudflare DDNS 更新成功</b>\n域名: <code>%s</code>\n新 IP: <code>%s</code>\n主机: <code>%s</code>\n时间: %s" \
-                "$record" "${current_ip}" "$HOST_NAME" "$NOW")
+            MSG=$(printf "✅ <b>Cloudflare DDNS 更新成功</b>\n域名: <code>%s</code>\n新 IP: <code>%s</code>" \
+                "$record" "${current_ip}")
             send_tg "$MSG"
         else
              log "[$zone] Warning: API update successful, but failed to write to cache file (insufficient permissions?)"
